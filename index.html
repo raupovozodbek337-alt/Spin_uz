@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -7,36 +8,97 @@
 <title>SPIN UZ</title>
 <style>
 body {
-  background: #101426;
+  margin: 0;
+  background: linear-gradient(160deg,#101426,#25204b);
   color: white;
   font-family: Arial;
   text-align: center;
-  padding: 20px;
+  padding: 25px 15px;
 }
-h1 { color: gold; }
-.diamond { font-size: 65px; margin: 25px; }
+h1 {color: gold;font-size: 32px;}
+.balance {
+  background: #302c55;
+  padding: 18px;
+  border-radius: 18px;
+  font-size: 22px;
+}
+#wheel {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 8px solid gold;
+  margin: 35px auto;
+  background: conic-gradient(
+    #ffcc00 0deg 60deg,
+    #ff4d6d 60deg 120deg,
+    #4c8dff 120deg 180deg,
+    #24c78e 180deg 240deg,
+    #a45cff 240deg 300deg,
+    #ff8c42 300deg 360deg
+  );
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:35px;
+  transition: transform 4s cubic-bezier(.15,.8,.2,1);
+}
 button {
   background: gold;
-  color: black;
+  color: #17152b;
   border: none;
+  border-radius: 14px;
   padding: 16px 40px;
-  border-radius: 15px;
   font-size: 20px;
   font-weight: bold;
 }
+button:disabled {opacity:.5;}
+#result {font-size:22px;color:gold;margin:20px;}
 </style>
 </head>
 <body>
 <h1>💎 SPIN UZ 💎</h1>
-<h2>O'yinimizga xush kelibsiz!</h2>
-<div class="diamond">💎</div>
-<h2>Olmoslar: <span id="coins">0</span></h2>
-<button onclick="spin()">SPIN</button>
+<div class="balance">
+  Olmoslar: 💎 <span id="coins">25000</span>
+</div>
+
+<div id="wheel">💎</div>
+<button id="spinBtn" onclick="spin()">SPIN AYLANTIRISH</button>
+<div id="result">Omadingizni sinab ko‘ring!</div>
+
 <script>
-let coins = 0;
+let coins = 25000;
+let rotation = 0;
+let busy = false;
+
 function spin() {
-  coins += 100;
+  if (busy) return;
+  if (coins < 100) {
+    document.getElementById("result").innerText =
+      "Olmoslaringiz yetarli emas!";
+    return;
+  }
+
+  busy = true;
+  coins -= 100;
   document.getElementById("coins").innerText = coins;
+  document.getElementById("spinBtn").disabled = true;
+
+  const prizes = [50,100,200,500,1000,2500];
+  const prize = prizes[Math.floor(Math.random()*prizes.length)];
+  const extra = 1800 + Math.floor(Math.random()*360);
+  rotation += extra;
+
+  document.getElementById("wheel").style.transform =
+    `rotate(${rotation}deg)`;
+
+  setTimeout(() => {
+    coins += prize;
+    document.getElementById("coins").innerText = coins;
+    document.getElementById("result").innerText =
+      "Tabriklaymiz! 💎 " + prize + " olmos yutdingiz!";
+    busy = false;
+    document.getElementById("spinBtn").disabled = false;
+  },4000);
 }
 </script>
 </body>
