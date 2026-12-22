@@ -1,1 +1,44 @@
-# Spin_uz
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPIN UZ</title>
+<style>
+body {
+  background: #101426;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: gold; }
+.diamond { font-size: 65px; margin: 25px; }
+button {
+  background: gold;
+  color: black;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 15px;
+  font-size: 20px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<h1>💎 SPIN UZ 💎</h1>
+<h2>O'yinimizga xush kelibsiz!</h2>
+<div class="diamond">💎</div>
+<h2>Olmoslar: <span id="coins">0</span></h2>
+<button onclick="spin()">SPIN</button>
+<script>
+let coins = 0;
+function spin() {
+  coins += 100;
+  document.getElementById("coins").innerText = coins;
+}
+</script>
+</body>
+</html>
+
